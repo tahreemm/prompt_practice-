@@ -2,11 +2,18 @@
 
 This small project is designed as an exercise for undergraduate research students
 who are learning how to call the OpenAI API and experiment with classic
-prompting techniques, especially around **logical reasoning** and
-**adaptive feedback**.
+prompting techniques, especially around:
+- **logical reasoning**
+- **adaptive feedback**
+- **clear roles and tasks**
+- **structured outputs and rubrics**
+- **multi‑turn conversations**
+- **reflection on failure modes**
 
-The main script, `prompt_techniques_demo.py`, shows how to connect to the API
-and run the same kind of task using different prompting styles.
+The original script, `prompt_techniques_demo.py`, shows how to connect to the API
+and run the same kind of task using different prompting styles. On the `lab2`
+branch, a small set of additional scripts turn these ideas into a structured
+one‑week learning lab.
 
 ## 1. Setup
 
@@ -35,7 +42,7 @@ and run the same kind of task using different prompting styles.
    Alternatively, you can place the key in a `.env` file and load it with
    `python-dotenv` if you wish to extend the script.
 
-## 2. Running the demos
+## 2. Running the original demos
 
 The main script exposes several prompting techniques via a command‑line flag:
 
@@ -59,7 +66,7 @@ By default the script uses the `gpt-4o-mini` model. You can override this using:
 export OPENAI_MODEL="gpt-4o"
 ```
 
-## 3. Prompting techniques illustrated
+## 3. Prompting techniques illustrated (original script)
 
 - **Zero-shot prompting (`zero-shot`)**  
   - A single user prompt describes the task (e.g., checking a student’s math
@@ -89,28 +96,4 @@ export OPENAI_MODEL="gpt-4o"
     better version.  
   - This pattern is useful for improving feedback quality and encouraging
     self‑reflection.
-
-## 4. Suggested student exercises
-
-Here are some ways students can extend the code:
-
-- **Change the domain**  
-  - Replace the math / logic examples with topics from your course (e.g.,
-    data structures, proofs, or ethics scenarios).
-
-- **Compare techniques**  
-  - Run the same underlying question across `zero-shot`, `few-shot`, and
-    `cot` prompts and compare:  
-    - correctness of the answer,  
-    - clarity of the reasoning,  
-    - usefulness of feedback.
-
-- **Design new prompts**  
-  - Add a new function (e.g., `demo_self_consistency`) that samples multiple
-    answers and asks the model to reconcile them.  
-  - Add a prompt that generates *only* structured JSON feedback and then parse
-    it in Python.
-
-Students should read and modify `prompt_techniques_demo.py` directly to gain
-hands‑on understanding of how small changes in prompts affect model behavior.
 
